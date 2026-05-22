@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XX 麵包店 - 官方網站</title>
+    <style>
+        /* ==================== 0. 全域初始化與美化大掃除 ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+        }
+
+        body {
+            background-color: #fcf9f5; /* 溫暖的淺奶油色底，非常有烘焙感 */
+            color: #3d2f26;            /* 深咖啡色文字，比純黑更柔和 */
+        }
+
+        /* 圖片防爆與流暢動畫 */
+        .container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        /* ==================== 1. 頂部店名與聯絡資訊列 (c-1) ==================== */
+        .c-1 {
+            width: 100%;
+            height: 45px;
+            background-color: #4a3629; /* 濃郁巧克力深色底 */
+            color: #fff7f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10%;
+        }
+
+        .i1 {
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .i1-1, .i1-2 {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        .icon-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon {
+            width: 18px;
+            height: 18px;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            filter: brightness(0) invert(1); /* 將原色圖示轉為純白配合深色底 */
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .icon:hover { transform: scale(1.2); }
+        .twitter { background-image: url("./jpg/twitter.png"); }
+        .facebook { background-image: url("./jpg/facebook.png"); }
+        .line { background-image: url("./jpg/line-circle.png"); }
+        .shop { background-image: url("./jpg/shopify.png"); }
+
+
+        /* ==================== 2. 主導覽選單與合作按鈕 (c-2) ==================== */
+        .c-2 {
+            width: 80%;
+            height: 90px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .i2 {
+            font-size: 28px;
+            font-weight: 900;
+            color: #4a3629;
+            letter-spacing: 2px;
+        }
+
+        .i2-1, .i2-2, .i2-3, .i2-4 {
+            font-size: 16px;
+            font-weight: bold;
+            color: #614e41;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .i2-1:hover, .i2-2:hover, .i2-3:hover, .i2-4:hover {
+            color: #c77a4b; /* 烤麵包的焦糖橘色 */
+        }
+
+        /* 商業合作按鈕 */
+        .i2-5 input {
+            background-color: #8c6247;
+            color: #ffffff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(140, 98, 71, 0.2);
+            transition: 0.3s;
+        }
+        .i2-5 input:hover {
+            background-color: #5c3e2b;
+            transform: translateY(-2px);
+        }
+
+
+        /* ==================== 3. 第一層：首頁大 Banner 滿版圖面 ==================== */
+        .container-1 {
+            width: 80%;
+            height: 400px;
+            margin: 10px auto;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .item11 {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 覆蓋在大圖上的質感文字宣告 */
+        .banner-text {
+            position: absolute;
+            left: 60px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ffffff;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .banner-text h2 { font-size: 42px; margin-bottom: 10px; }
+        .banner-text p { font-size: 18px; opacity: 0.9; }
+
+
+        /* ==================== 4. 第二層：50% + 50% 頂級雙拼卡片 ==================== */
+        .container-2 {
+            width: 80%;
+            height: auto; /* 改為自動，防止內容被硬塞切斷 */
+            margin: 40px auto;
+            display: flex;
+            justify-content: space-between; 
+            gap: 30px; 
+        }
+
+        .product-card {
+            width: 50%;
+            background-color: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(140, 98, 71, 0.05);
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(140, 98, 71, 0.15);
+        }
+
+        .img-wrapper {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+        }
+        .product-card:hover img {
+            transform: scale(1.05); /* 滑鼠移入卡片時，裡面的圖會微微放大 */
+        }
+
+        .product-info {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .product-info h3 { font-size: 22px; color: #4a3629; }
+        .product-info p { font-size: 14px; color: #7a6a5e; line-height: 1.6; }
+
+        /* 卡片內小巧玲瓏的按鈕 */
+        .buy-btn {
+            margin-top: 8px;
+            background-color: transparent;
+            color: #8c6247;
+            border: 1px solid #8c6247;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            width: fit-content;
+        }
+        .buy-btn:hover { background-color: #8c6247; color: white; }
+        .btn-highlight { background-color: #8c6247; color: white; }
+        .btn-highlight:hover { background-color: #5c3e2b; }
+
+
+        /* ==================== 5. 第三與第四層：熱銷排行與點心方塊 ==================== */
+        .container-3, .container-4 {
+            width: 80%;
+            height: 220px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between; 
+            margin-top: 30px;
+        }
+
+        /* 第三層 33.3% 圓角化 */
+        .container-3 { gap: 20px; }
+        .item32, .item33, .item34 {
+            width: 33.3%;
+            height: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        /* 第四層 25% 圓角化 */
+        .container-4 { gap: 15px; margin-bottom: 60px; /* 底部留白結尾 */ }
+        .item42, .item43, .item44, .item45 {
+            width: 25%;
+            height: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        /* 讓最底下兩層的單純圖片滑鼠移上去也有放大微動效 */
+        .item32:hover img, .item33:hover img, .item34:hover img,
+        .item42:hover img, .item43:hover img, .item44:hover img, .item45:hover img {
+            transform: scale(1.06);
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 頂部店名與聯絡資訊列 (c-1) -->
+    <div class="container c-1">
+        <div class="i1">XX 麵包店</div>
+        <div class="i1-1">📍 門市地址：台北市大安區烘焙路 100 號</div>
+        <div class="i1-2">📞 訂購專線：02-2345-6789</div>
+        <div class="icon-group">
+            <div class="icon twitter"></div>
+            <div class="icon facebook"></div>
+            <div class="icon line"></div>
+            <div class="icon shop"></div>
+        </div>
+    </div>
+
+    <!-- 主導覽選單與合作按鈕 (c-2) -->
+    <div class="container c-2">
+        <div class="i2">BakeHouse</div>
+        <div class="i2-1">首頁</div>
+        <div class="i2-2">最新消息</div>
+        <div class="i2-3">商品列表</div>
+        <div class="i2-4">常見問題</div>
+        <div class="i2-5"><input type="button" value="商業合作"></div>
+    </div>
+
+    <!-- 第一層：首頁大 Banner (1等份) -->
+    <div class="container container-1">
+        <div class="item11">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200" alt="烘焙大圖">
+            <div class="banner-text">
+                <h2>每日新鮮手作</h2>
+                <p>用最純粹的天然麥香，喚醒你溫暖的早晨。</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 第二層：主打特色商品 (2等份美化版) -->
+    <div class="container container-2">
+        <!-- 左邊：精品咖啡 -->
+        <div class="item22 product-card">
+            <div class="img-wrapper">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600" alt="精選咖啡">
+            </div>
+            <div class="product-info">
+                <h3>衣索比亞．手沖精品咖啡</h3>
+                <p>帶有微酸的花果香氣與柑橘風味，與剛出爐的酥脆麵包是最完美的早午餐搭配。</p>
+                <button class="buy-btn">經典搭配</button>
+            </div>
+        </div>
+
+        <!-- 右邊：精緻蛋糕（全新修正不破圖網址） -->
+        <div class="item23 product-card">
+            <div class="img-wrapper">
+                <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=600" alt="法式草莓千層">
+            </div>
+            <div class="product-info">
+                <h3>法式經典．草莓香草千層</h3>
+                <p>職人手作 24 層極薄黃金餅皮，搭配大湖新鮮草莓與特調香草卡士達，每日限量發售。</p>
+                <button class="buy-btn btn-highlight">立即預購</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 第三層：熱銷排行 (3等份) -->
+    <div class="container container-3">
+        <div class="item32">
+            <img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=500" alt="招牌生吐司">
+        </div>
+        <div class="item33">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500" alt="法式楓糖可頌">
+        </div>
+        <div class="item34">
+            <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=500" alt="歐式酒釀雜糧">
+        </div>
+    </div>
+    
+    <!-- 第四層：午茶點心 (4等份) -->
+    <div class="container container-4">
+        <div class="item42">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" alt="黑森林慕斯">
+        </div>
+        <div class="item43">
+            <img src="https://images.unsplash.com/photo-1517433456452-f9633a875f6f?w=500" alt="手工香草肉桂捲">
+        </div>
+        <div class="item44">
+            <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=500" alt="法式焦糖瑪德蓮">
+        </div>
+        <div class="item45">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500" alt="窯烤薄脆披薩">
+        </div>
+    </div>
+
+</body>
+</html>
